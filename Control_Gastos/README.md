@@ -27,6 +27,10 @@ cuando se supera el presupuesto mensual de una categoría.
 1. Importar el proyecto en Eclipse (Java 17 o superior).
 2. Abrir `Menu.java` y elegir **Run As > Java Application**.
 
+## Base de datos
+- **NeoDatis:** guarda los gastos como objetos Java
+- Librería incluida en la carpeta `lib`
+
 ## Pruebas
 Abrir `GestorGastosTest.java` y elegir **Run As > JUnit Test**.
 
