@@ -8,13 +8,14 @@ import java.util.List;
 import java.util.Scanner;
 import Modelo.Gasto;
 import persistencia.Archivos;
+import persistencia.BaseDatos;
 import Servicio.GestorGastos;
 
 /**
  * Menú de consola del control de gastos.
  *
  * @author Ernesto
- * @version 1.0
+ * @version 1.1
  */
 public class Menu {
 
@@ -23,6 +24,7 @@ public class Menu {
     private final Scanner teclado = new Scanner(System.in);
     private final GestorGastos gestor = new GestorGastos();
     private final Archivos archivos = new Archivos(Path.of("datos"));
+    private final BaseDatos baseDatos = new BaseDatos();
 
     /** @param args No se utilizan. */
     public static void main(String[] args) {
@@ -185,12 +187,17 @@ public class Menu {
     }
 
     private void cargar() throws IOException {
-        gestor.cargar(archivos.cargarGastos());
+        List<Gasto> guardados = baseDatos.cargar();
+        if (guardados.isEmpty()) {
+            guardados = archivos.cargarGastos();
+        }
+        gestor.cargar(guardados);
         archivos.cargarPresupuestos().forEach(gestor::definirPresupuesto);
     }
 
     private void guardar() throws IOException {
         archivos.guardarGastos(gestor.getGastos());
         archivos.guardarPresupuestos(gestor.getPresupuestos());
+        baseDatos.guardar(gestor.getGastos());
     }
 }
